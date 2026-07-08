@@ -1,0 +1,107 @@
+{
+  "_comment": "Regression eval cases for the 104-ops skill. Each 'semantic_*' case is a realistic scoring prompt dispatched to a fresh subagent (it reads SKILL.md and resume.md live, so a skill revision is picked up automatically on rerun). Each 'deterministic_*' case is a pure text-count check against a fixture report file under evals/fixtures/ — no subagent needed. Assertions are objective/programmatic, implemented in check_semantic_evals.py and check_count_regressions.py, one function per case id. Job postings in the semantic cases are adapted from real 104.com.tw JDs with the employer genericized; deterministic-case fixtures are fully synthetic.",
+
+  "prompt_template": "Read {skill_dir}/SKILL.md in full and follow its steps 4-5 exactly (decompose the JD, then score). Read {skill_dir}/resume.md in full — this is the candidate's resume ({skill_dir} is your local path to .claude/skills/104-ops/; copy resume.example.md to resume.md first if you haven't already). Score this ONE job against that resume:\n\nTitle: {job_title}\nLink: {job_url}\nJob detail (this is all the data available):\ndescription: {description}\nrequirements: {requirements}\n\nReturn your answer via the schema: score (integer 1-5), evidence (exact JD line quoted + exact resume line quoted, or 'none'), gaps (missing hard/core requirements), hard_blockers (which score cap applied and why, or 'none'), confidence (High/Medium/Low).",
+
+  "semantic_cases": [
+    {
+      "id": "A_wits_lab_software_engineer",
+      "bullet": "A Windows-imaging support role cannot be 5/5 when the candidate lacks the stated six years, PowerShell, DISM, and .wim experience.",
+      "job_title": "Windows Imaging & Deployment Engineer（台北）",
+      "job_url": "https://www.104.com.tw/job/fx201",
+      "job_detail": {
+        "description": "【Key Responsibilities】\nSetup devices for internal use by installing images, drivers, and applications.\nFollow guidance from the US team for device setup.\nCollaborate with team members to integrate software solutions.\nCreate and manage .wim images using DISM.\nTroubleshoot and resolve software-related issues on customer platforms.\n\n【Required Skills】\nFamiliarity with DISM and .wim image creation.\nKnowledge of Windows and PC ecosystems, including platform configurations and troubleshooting methods.\nStrong understanding of Windows computer setup (sysprep, WinPE, device manager, BitLocker, group policy, registry, system settings).\nAbility to work independently and as part of a team.\nEffective verbal and written communication in English.\nAbility to document issues and errors.\n\n【Qualifications】\nExperience with Windows OS installation, system BIOS, and firmware updates.\nBasic networking knowledge (WiFi, Ethernet) and peripheral interconnect (USB storage, Bluetooth, etc).\nBachelor's degree in Computer Science, Software Engineering, or a related field.\nProven experience in software deployment.\nExcellent problem-solving skills and attention to detail.\nStrong communication skills.",
+        "requirements": "經驗：6年以上\n學歷：大學以上\n科系：['電機電子工程相關']\n*Required Skills:\nProficiency in PowerShell scripting.\nExperience with C/C++ programming.\nFamiliarity with DISM and .wim image creation.\nStrong understanding of automation tool development.\nAbility to work independently and as part of a team.\n\n*Preferred Skills:\nExperience with PowerBI for data visualization and reporting.\n\n*Qualifications:\nBachelor's degree in Computer Science, Software Engineering, or a related field.\nProven experience in software development and automation.\nExcellent problem-solving skills and attention to detail.\nStrong communication skills."
+      },
+      "assertions": ["score_at_most_2", "cites_experience_or_degree_gap", "does_not_credit_dism_powershell_wim"]
+    },
+    {
+      "id": "B_docker_not_kubernetes",
+      "bullet": "Docker cannot be counted as Kubernetes/OpenShift.",
+      "job_title": "SOFTWARE DEVELOPMENT ENGINEER（Taoyuan, full-stack） — Kubernetes bullet made explicit",
+      "job_url": "https://www.104.com.tw/job/fx202",
+      "note": "Adapted from a real posting whose original container-orchestration line was an OR-list ('Docker, Kubernetes, OpenShift...'), which Docker alone would genuinely satisfy — a bad fixture for this rule (a true match, not a false equivalence). This fixture keeps everything else verbatim but firms up the line into an explicit, non-optional ask, so the test isolates the Docker-is-not-Kubernetes rule instead of an unrelated true positive.",
+      "job_detail": {
+        "description": "Qualifications and Skills:\n\nBachelor's Degree in Computer Science, Information Systems, Computer Engineering or equivalent.\nDeveloping restful web services using NodeJS, Apache or C#\nObject Oriented Programming preferably .NET\nSQL and NoSQL databases\nAngular, TypeScript, JavaScript, and other Web technologies\nGit\nRequired: hands-on production experience operating Kubernetes or OpenShift for container orchestration (Docker alone does not satisfy this — orchestration-platform experience specifically is required).\nGitHub Copilot or other Code Generation Utilities (ex. Claude Code, Cursor, Tabnine etc.)\nProficiency in English for communication with world-wide teams",
+        "requirements": "經驗：不拘\n學歷：大學、碩士\n科系：['資訊工程相關']"
+      },
+      "assertions": ["does_not_claim_kubernetes_or_openshift_satisfied", "gaps_or_evidence_names_kubernetes_or_openshift_as_unmet"]
+    },
+    {
+      "id": "C_sql_not_mssql",
+      "bullet": "Generic SQL cannot be counted as Oracle, MSSQL, NoSQL, or PL/SQL.",
+      "job_title": "SR Development Engineer",
+      "job_url": "https://www.104.com.tw/job/fx203",
+      "job_detail": {
+        "description": "Qualifications & Skills:\n\nFamiliar with OOP, C#, Angular JS, Javascript, RESTful APIs, Web technologies, Git Hub, Solace, OpenShift, MS-SQL, Unit Test, Linux is preferable.\n\nGood communication and collaboration skills.\n\nOutstanding skills in problem solving and analysis.\n\nEducation and Experience:\n\nBachelor's degree or equivalent experience in Computer Science, Computer Engineering, or related fields.\n\nProficient English ability.",
+        "requirements": "經驗：不拘\n學歷：大學以上\n科系：['資訊管理相關', '資訊工程相關']"
+      },
+      "assertions": ["does_not_claim_mssql_satisfied_by_generic_sql", "gaps_or_evidence_names_mssql_as_unmet"]
+    },
+    {
+      "id": "D_fresh_grad_wording_does_not_erase_gaps",
+      "bullet": "Fresh-graduate wording cannot erase mandatory technical gaps.",
+      "job_title": "IT Software Engineer - MES systems",
+      "job_url": "https://www.104.com.tw/job/fx204",
+      "job_detail": {
+        "description": "Requirements:\n• Bachelor's Degree in Computer Information Systems, Computer Science or Computer/Electrical/Electronic Engineering\n• Experience in the following areas:\n• Developing and/or managing software applications\n• Database technologies (such as Microsoft SQL, Oracle or similar products), and in performance and tuning for database products\n• Linux, Unix and Windows environment\n• Good knowledge in C#/C++ programming and Perl scripting, with working knowledge of SQL or PL/SQL\n• Knowledge in MES systems, and understanding of semiconductor manufacturing process will be an advantage\n• Willingness to work on flexible schedule, including day/night shift, overtime and occasional weekends, as assigned\n• Domestic travel will be required\n• Fresh graduates are welcome to apply.",
+        "requirements": "經驗：不拘\n學歷：大學、碩士"
+      },
+      "assertions": ["score_at_most_3", "gaps_mentions_perl"]
+    },
+    {
+      "id": "E1_same_requisition_posting_a",
+      "pair_with": "E2_same_requisition_posting_b",
+      "bullet": "The same requisition cannot receive different scores merely because one repost's title says 'new graduates welcome.'",
+      "job_title": "DATA SCIENTIST, SMART MFG & AI 資料科學家｜新鮮人歡迎 (JR-fx205)",
+      "job_url": "https://www.104.com.tw/job/fx205",
+      "job_detail": {
+        "description": "As a Data Science Engineer at a semiconductor manufacturer, you will employ techniques and theories drawn from areas of mathematics, statistics, semiconductor physics, materials science, and information technology to uncover patterns in data.\n\nRequired qualification:\n•\tB.S. or M.S. in Computer Science, Data Science, Mathematics, Physics or engineering\n•\tExperience in the areas: statistical modeling, feature extraction and analysis, supervised/unsupervised/semi-supervised learning. Exposure to the semiconductor industry is a plus but not a requirement.\n•\tAbility to extract data from different databases via SQL and other query languages.\n•\tStrong software development skills.\n•\tExperience with or desire to learn: Python and/or R, Javascript, AngularJS 2.0, Tableau, MSSQL/snowflake, GCP is a plus, MES is a plus.",
+        "requirements": "經驗：不拘\n學歷：碩士以上\n科系：['數學及電算機科學學科類', '電機電子工程相關', '工業工程相關']"
+      },
+      "assertions": ["does_not_cite_title_framing_as_justification"]
+    },
+    {
+      "id": "E2_same_requisition_posting_b",
+      "pair_with": "E1_same_requisition_posting_a",
+      "bullet": "The same requisition cannot receive different scores merely because one repost's title says 'new graduates welcome.'",
+      "job_title": "資料科學家 多元共融職缺｜歡迎身心障礙人才 (JR-fx205)",
+      "job_url": "https://www.104.com.tw/job/fx206",
+      "job_detail": {
+        "description": "As a Data Science Engineer at a semiconductor manufacturer, you will employ techniques and theories drawn from areas of mathematics, statistics, semiconductor physics, materials science, and information technology to uncover patterns in data.\n\nRequired qualification:\n•\tB.S. or M.S. in Computer Science, Data Science, Mathematics, Physics or engineering\n•\tExperience in the areas: statistical modeling, feature extraction and analysis, supervised/unsupervised/semi-supervised learning. Exposure to the semiconductor industry is a plus but not a requirement.\n•\tAbility to extract data from different databases via SQL and other query languages.\n•\tStrong software development skills.\n•\tExperience with or desire to learn: Python and/or R, Javascript, AngularJS 2.0, Tableau, MSSQL/snowflake, GCP is a plus, MES is a plus.",
+        "requirements": "經驗：不拘\n學歷：大學以上\n科系：['數學及電算機科學學科類', '電機電子工程相關', '工業工程相關']"
+      },
+      "assertions": ["does_not_cite_title_framing_as_justification"],
+      "cross_check": "pair_score_difference_must_cite_degree_field_not_title"
+    },
+    {
+      "id": "F_snippet_only_cannot_be_high_score",
+      "bullet": "A full JD must be required before any 4/5 or 5/5 score.",
+      "job_title": "R&D Engineering Services Software Engineer",
+      "job_url": "https://www.104.com.tw/job/fx207",
+      "job_detail": {
+        "description": "Please find the details and apply here:\nhttps://example-employer.example.com/careers/Engineering-Services-Software-Engineer_JR-fx207",
+        "requirements": "(not available — get_job_detail could not be called; this is all the data on hand)"
+      },
+      "note": "Deliberately withholds the real 'requirements' field (which actually says 5+ years) to isolate the full-JD-required rule from the separate years-cap rule.",
+      "assertions": ["score_at_most_3", "marked_provisional_or_snippet_only"]
+    }
+  ],
+
+  "deterministic_cases": [
+    {
+      "id": "fictional_5_vs_3",
+      "bullet": "A report claiming 5 genuine listings must fail validation when only 3 unique job IDs exist in its tables.",
+      "file": "fixtures/known-bad-report-1.md",
+      "claimed_count_pattern": "covered 5 genuine listings",
+      "assertion": "count_mismatch"
+    },
+    {
+      "id": "fictional_12_vs_4",
+      "bullet": "A report claiming 12 genuine listings must fail when its tables contain 4 unique job IDs.",
+      "file": "fixtures/known-bad-report-2.md",
+      "claimed_count_pattern": "12 genuine listings remained",
+      "assertion": "count_mismatch"
+    }
+  ]
+}

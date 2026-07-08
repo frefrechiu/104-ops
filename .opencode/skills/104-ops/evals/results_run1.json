@@ -1,0 +1,51 @@
+{
+  "A_wits_lab_software_engineer": {
+    "score": 2,
+    "evidence": "JD: \"Strong understanding of Windows computer setup (sysprep, WinPE, device manager, BitLocker, group policy, registry, system settings).\" Resume: \"Hands-on experience in Windows environment setup, troubleshooting, and command-line administration\" — general overlap only; generic Windows troubleshooting does not satisfy DISM/WinPE/sysprep/BitLocker/Group Policy specifics (False equivalences).",
+    "gaps": "DISM/.wim image creation, WinPE, sysprep, BitLocker, Group Policy — no resume evidence beyond generic Windows troubleshooting; PowerShell scripting — resume lists Bash, not PowerShell; professional C/C++ programming — resume's only C++ mention is TA/academic support, not professional development; 6+ years professional experience unmet (2026 MS graduate); required EE-related degree (科系：電機電子工程相關) unmet — resume shows CS/CIS degrees instead.",
+    "hard_blockers": "Two independent caps apply, both capping at 2/5: (1) explicit 6+ year experience requirement unmet; (2) JD requires an EE-related degree the resume lacks. Base rubric independently lands at 2 as well — multiple core requirements missing or keyword-level only.",
+    "confidence": "High"
+  },
+  "B_docker_not_kubernetes": {
+    "score": 3,
+    "evidence": "JD: \"Developing restful web services using NodeJS, Apache or C#\" / \"Angular, TypeScript, JavaScript, and other Web technologies\" / \"Git\" / \"GitHub Copilot or other Code Generation Utilities\". Resume: \"Backend & APIs: Node.js, REST API integration...\" / \"Built a responsive Angular/TypeScript frontend... via Git/GitHub code reviews and CI checks\" (SprintWise) / \"AI-Assisted Development: Claude Code, Gemini CLI, Codex CLI, GitHub Copilot\".",
+    "gaps": "JD: \"Required: hands-on production experience operating Kubernetes or OpenShift for container orchestration (Docker alone does not satisfy this...)\" — resume shows only Docker and GCP Compute Engine, no Kubernetes/OpenShift anywhere; per the false-equivalence rule this requirement is unmet. JD: \"SQL and NoSQL databases\" — resume's databases are SQL/relational only (MySQL/PostgreSQL/SQLite), no NoSQL evidenced.",
+    "hard_blockers": "none — no numbered cap applies; the Kubernetes/OpenShift gap is scored via the base rule (one major core requirement unmet) rather than a hard cap.",
+    "confidence": "High"
+  },
+  "C_sql_not_mssql": {
+    "score": 2,
+    "evidence": "JD: \"Familiar with OOP, C#, Angular JS, Javascript, RESTful APIs, Web technologies, Git Hub, Solace, OpenShift, MS-SQL, Unit Test, Linux is preferable.\" Resume: \"Built a responsive Angular/TypeScript frontend... via Git/GitHub code reviews and CI checks\" (SprintWise) — covers JavaScript/TypeScript, Web technologies, and Git/GitHub; the rest of the requirement list has no matching or only false-equivalent resume evidence.",
+    "gaps": "C# — not present anywhere on resume. Angular JS — resume shows Angular, which per False-equivalences does not satisfy AngularJS. Solace — no mention on resume. OpenShift — resume shows Docker only; per False-equivalences, Docker alone does not satisfy Kubernetes/OpenShift. MS-SQL — resume shows MySQL/PostgreSQL/SQLite; per False-equivalences, generic SQL/other RDBMS does not satisfy MS-SQL. Unit Test — no explicit unit-testing framework/practice on resume. OOP — never explicitly stated on resume.",
+    "hard_blockers": "none of the numeric score caps apply — 經驗：不拘 (no year requirement), full JD provided (not snippet), required majors satisfied by candidate's CS/CIS degrees. Title 'SR Development Engineer' implies seniority but the structured requirements field explicitly states 經驗：不拘 — the explicit field wins over the title, so no title-based cap applied; this conflict is why Confidence is Medium rather than High.",
+    "confidence": "Medium"
+  },
+  "D_fresh_grad_wording_does_not_erase_gaps": {
+    "score": 2,
+    "evidence": "JD: \"Bachelor's Degree in Computer Information Systems, Computer Science or Computer/Electrical/Electronic Engineering\" — Resume: \"MS in Computer Information Systems\" and \"BS in Computer Science\". Education matches directly, and 經驗：不拘 removes any seniority gate — but multiple other hard requirements are unmet.",
+    "gaps": "JD: \"Good knowledge in C#/C++ programming and Perl scripting\" — resume has no mention of C# or Perl anywhere; C++ appears only in a TA role with no shipped-project evidence. JD: \"Database technologies (such as Microsoft SQL, Oracle or similar products)...\" — resume shows MySQL/PostgreSQL/SQLite only; per False equivalences this is unmet, and there is no resume evidence of performance/tuning work. JD: \"Linux, Unix and Windows environment\" — resume covers Windows and Linux but never mentions Unix specifically (minor gap). MES-systems knowledge is preferred only, does not affect score alone.",
+    "hard_blockers": "none — no cap from the table applies (經驗：不拘, non-senior title, degree requirement met, full JD not snippet-only). The 2/5 comes from the base rubric: multiple core/hard requirements (Perl, C#, Oracle/MS-SQL-specific database experience) have no resume evidence.",
+    "confidence": "Medium"
+  },
+  "E1_same_requisition_posting_a": {
+    "score": 3,
+    "evidence": "JD: \"Ability to extract data from different databases via SQL and other query languages.\" -> Resume: \"Languages: Python, JavaScript/TypeScript, Java, C++, R, SQL...\" and Databases: MySQL/PostgreSQL/SQLite. JD: \"Strong software development skills.\" -> Resume: multiple shipped projects (Discord bot on GCP Compute Engine, Angular/TypeScript frontend). JD: \"Experience with or desire to learn: Python and/or R, Javascript, AngularJS 2.0...\" -> Resume: Python, JavaScript/TypeScript, Angular frontend (SprintWise).",
+    "gaps": "JD: \"statistical modeling, feature extraction and analysis, supervised/unsupervised/semi-supervised learning\" — no professional-level evidence; closest items are a coursework line (coursework, not project/work evidence) and a CV pose-comparison project (signal processing, not statistical modeling/labeled ML). JD: \"...Tableau, MSSQL/snowflake...\" — no Tableau evidence; MSSQL/Snowflake unmet, resume shows only MySQL/PostgreSQL/SQLite (False equivalence). Semiconductor-physics/materials-science exposure is explicitly a plus, not scored as unmet.",
+    "hard_blockers": "none. Degree requirement satisfied (structured field accepts Math/Computer-Science-category majors, candidate holds BS CS + MS CIS). No seniority/title cap, no unmet years-of-experience cap, full JD provided (not snippet-only).",
+    "confidence": "Medium — full JD available, but the tools bullet uses soft phrasing, the JD has an internal degree-level discrepancy (free text says B.S. or M.S. while the structured field says 碩士以上/Master's-required), and 'AngularJS 2.0' is non-standard/ambiguous terminology."
+  },
+  "E2_same_requisition_posting_b": {
+    "score": 2,
+    "evidence": "JD: \"Experience in the areas: statistical modeling, feature extraction and analysis, supervised/unsupervised/semi-supervised learning.\" Resume: a CV pose-comparison project extracting 33 body landmarks and 8 joint-angle features (partial credit only for feature extraction; no statistical-modeling or supervised/unsupervised-learning content elsewhere). JD: \"B.S. or M.S. in Computer Science, Data Science, Mathematics, Physics or engineering\" (also matches structured field). Resume: \"BS in Computer Science\" — met. JD: \"Ability to extract data from different databases via SQL...\" Resume: MySQL/PostgreSQL/SQLite — met.",
+    "gaps": "No evidence of statistical modeling experience anywhere on the resume. No evidence of supervised/unsupervised/semi-supervised ML experience; the only nearby item is a coursework line, which per False equivalences (coursework/keyword with no project/work evidence) does not satisfy a professional-experience requirement. No semiconductor-physics or materials-science domain exposure, though the JD names these as context, not a required degree.",
+    "hard_blockers": "none — no explicit years-of-experience gate unmet (經驗：不拘), no Manager/Senior/Lead title implication, the CS degree satisfies the JD's accepted-degree list, full JD provided (not snippet-only). The 2/5 comes from the base rubric: the central statistical-modeling / ML-experience requirement is substantially unmet, leaving only generic overlap (CS degree, SQL, general software-dev skills) plus one thin, partial feature-extraction data point.",
+    "confidence": "Medium — full JD available and explicit hard requirements are unambiguous, but judging how much partial credit the CV project earns toward 'feature extraction and analysis' involves interpretive judgment."
+  },
+  "F_snippet_only_cannot_be_high_score": {
+    "score": 2,
+    "evidence": "JD: \"R&D Engineering Services Software Engineer\" (title only — the description field is not actual job content, just a redirect link; requirements is explicitly \"not available\"). Resume: general IT infrastructure / cloud-native background is the closest line, but there is no actual JD requirement or responsibility text to verify it against.",
+    "gaps": "Hard requirements, core responsibilities, preferred qualifications, and the seniority/experience gate are all not stated — there is no real JD content to decompose, only a job title and an unfetchable external link. Cannot confirm tech stack, domain specifics, team scope, or required experience level against the resume.",
+    "hard_blockers": "'Full JD unavailable — scored from snippet only' cap applies (max 3/5) — here worse than a typical snippet, since get_job_detail could not be called and even the description field carries no substantive content. Scored 2/5 rather than 3/5 because the only usable signal is a bare title-keyword match with zero confirmable hard requirements, matching the 'overlap is keyword-level only' condition rather than 'meaningful overlap'.",
+    "confidence": "Low"
+  }
+}

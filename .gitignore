@@ -1,0 +1,15 @@
+# Your real resume/CV — copy resume.example.md / cv.example.md to these
+# filenames locally, never commit the real thing.
+resume.md
+cv.md
+
+# Python
+__pycache__/
+*.pyc
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+
+# Reports produced by running the skill locally
+output/
